@@ -45,6 +45,21 @@
       font-weight: bold;
       color: #b45309;
     }
+    .error {
+      color: #c00;
+      margin: 4px 0 0;
+    }
+    .message {
+      padding: 8px 12px;
+      border: 1px solid #f5c2c7;
+      background: #f8d7da;
+      color: #842029;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    #my-list li, #history-list li {
+      margin-bottom: 6px;
+    }
     section {
       margin-bottom: 28px;
     }
@@ -99,11 +114,17 @@
   </header>
 
   <main>
-    <form id="login" class="hidden">
-      <input type="text" name="username" placeholder="Логин" required>
-      <input type="password" name="password" placeholder="Пароль" required>
-      <button type="submit">Войти</button>
-    </form>
+    <p id="message" class="message hidden" aria-live="polite"></p>
+
+    <section id="login" class="hidden">
+      <h2>Вход</h2>
+      <form id="login-form" novalidate>
+        <input type="text" name="login" placeholder="Логин" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit">Войти</button>
+        <p id="login-error" class="error"></p>
+      </form>
+    </section>
 
     <section id="catalog">
       <h2>Каталог</h2>
@@ -136,11 +157,13 @@
     <section id="my">
       <h2>Мои книги</h2>
       <ul id="my-list"></ul>
+      <h3>История</h3>
+      <ul id="history-list"></ul>
     </section>
 
     <section id="add-section">
       <h2>Добавить книгу</h2>
-      <form id="add-form">
+      <form id="add-form" novalidate>
         <input type="text" name="title" placeholder="Название" required>
         <input type="text" name="author" placeholder="Автор" required>
         <select name="genre" required>
@@ -151,7 +174,9 @@
         </select>
         <input type="number" name="year" placeholder="Год" required>
         <input type="number" name="rating" step="0.1" min="0" max="5" placeholder="Рейтинг">
+        <label><input type="checkbox" name="available" checked> Доступна для выдачи</label>
         <button type="submit">Добавить</button>
+        <p id="add-error" class="error"></p>
       </form>
     </section>
   </main>

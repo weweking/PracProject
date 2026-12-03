@@ -56,8 +56,8 @@ const books = [
 ];
 
 const users = [
-  { id: 1, name: "Анна" },
-  { id: 2, name: "Борис" },
+  { id: 1, login: "anna", name: "Анна", password: "1234" },
+  { id: 2, login: "boris", name: "Борис", password: "qwerty" },
 ];
 
 const loans = [
