@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформление заказа</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.5;
+      color: #222;
+    }
+    h1 {
+      margin-bottom: 8px;
+    }
+    #order-log {
+      padding-left: 20px;
+    }
+  </style>
+  <script src="vendor/jquery.min.js" defer></script>
+  <script src="order.js" defer></script>
+  <script src="order2.js" defer></script>
+</head>
+<body>
+  <h1>Оформление заказа</h1>
+  <p>Книга: «Мастер и Маргарита»</p>
+  <p>Порядок выполнения defer-скриптов:</p>
+  <ol id="order-log"></ol>
+</body>
+</html>
