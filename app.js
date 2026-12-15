@@ -1,4 +1,4 @@
-const library = new Library({ books, users, loans });
+const library = new Library();
 
 const state = {
   query: "",
@@ -295,4 +295,27 @@ historyList.addEventListener("change", (event) => {
   });
 });
 
-refresh();
+window.addEventListener("resize", () => {
+  console.log("Ширина окна:", window.innerWidth);
+});
+
+let savedTitle = document.title;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    savedTitle = document.title;
+    document.title = "Вернись";
+  } else {
+    document.title = savedTitle;
+  }
+});
+
+async function init() {
+  try {
+    await library.load();
+    refresh();
+  } catch (err) {
+    showMessage(`Не удалось загрузить данные: ${err.message}`);
+  }
+}
+
+init();

@@ -3,13 +3,62 @@
  */
 class Library {
   /**
-   * @param {{books: Array, users: Array, loans: Array}} params
+   * @param {{books?: Array, users?: Array, loans?: Array}} [params]
    */
-  constructor({ books, users, loans }) {
+  constructor({ books = [], users = [], loans = [] } = {}) {
     this.books = books;
     this.users = users;
     this.loans = loans;
     this.currentUser = null;
+  }
+
+  /**
+   * Загружает данные из localStorage, а при их отсутствии — из seed.json.
+   */
+  async load() {
+    const saved = localStorage.getItem("library");
+    if (saved) {
+      try {
+        const data = JSON.parse(saved);
+        this.books = data.books ?? [];
+        this.users = data.users ?? [];
+        this.loans = data.loans ?? [];
+        const userId = data.currentUserId;
+        this.currentUser =
+          userId == null
+            ? null
+            : this.users.find((user) => user.id === userId) ?? null;
+        return;
+      } catch (err) {
+        localStorage.removeItem("library");
+      }
+    }
+
+    const res = await fetch("seed.json");
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+    this.books = data.books ?? [];
+    this.users = data.users ?? [];
+    this.loans = data.loans ?? [];
+    this.currentUser = null;
+  }
+
+  /**
+   * Сохраняет данные и id текущего пользователя в localStorage.
+   */
+  save() {
+    localStorage.setItem(
+      "library",
+      JSON.stringify({
+        books: this.books,
+        users: this.users,
+        loans: this.loans,
+        currentUserId: this.currentUser ? this.currentUser.id : null,
+      })
+    );
   }
 
   /**
@@ -79,6 +128,7 @@ class Library {
 
     this.loans.push(newLoan);
     book.available = false;
+    this.save();
     return newLoan;
   }
 
@@ -121,6 +171,7 @@ class Library {
       throw new Error("Неверный логин или пароль");
     }
     this.currentUser = user;
+    this.save();
     return user;
   }
 
@@ -129,6 +180,7 @@ class Library {
    */
   logout() {
     this.currentUser = null;
+    this.save();
   }
 
   /**
@@ -184,6 +236,7 @@ class Library {
     };
 
     this.books.push(newBook);
+    this.save();
     return newBook;
   }
 
@@ -216,6 +269,7 @@ class Library {
     if (book) {
       book.available = true;
     }
+    this.save();
     return loan;
   }
 
@@ -250,6 +304,7 @@ class Library {
     }
 
     loan.rating = value;
+    this.save();
     return loan;
   }
 }
